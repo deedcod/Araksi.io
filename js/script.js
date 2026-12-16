@@ -150,18 +150,20 @@ function toggleMobileNav() { navLinks.classList.toggle('active'); }
 const hamburger = document.createElement('button');
 hamburger.className = 'hamburger';
 hamburger.innerHTML = '&#9776;';
-hamburger.style.cssText = 'display:none; background:none; border:none; font-size:1.5rem; cursor:pointer;';
+hamburger.style.cssText = 'display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-main);';
 hamburger.onclick = toggleMobileNav;
-window.addEventListener('resize', () => {
+document.querySelector('.logo').appendChild(hamburger);
+
+function updateHamburger() {
     if (window.innerWidth <= 768) {
-        if (!document.querySelector('.hamburger')) document.querySelector('.logo').appendChild(hamburger);
         hamburger.style.display = 'block';
     } else {
+        hamburger.style.display = 'none';
         navLinks.classList.remove('active');
-        const h = document.querySelector('.hamburger');
-        if (h) h.remove();
     }
-});
+}
+window.addEventListener('resize', updateHamburger);
+updateHamburger();
 
 /* ---------- 4. Active Section Highlighting ---------- */
 const navItems = document.querySelectorAll('.nav-link');
